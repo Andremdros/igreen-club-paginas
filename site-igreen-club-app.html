@@ -1208,6 +1208,12 @@ body,.pg-app{font-family:'Montserrat',Arial,sans-serif}
  .pg-pagar-cta{animation:pg-ctain .45s cubic-bezier(.2,.8,.2,1) both}
 }
 
+/* Título do topo no celular: 3 linhas certinhas, sem quebrar no meio */
+@media (max-width:1023px){
+ .pg-hero h1{font-size:clamp(22px,calc((100vw - 40px) / 11.8),32px) !important;line-height:1.12 !important}
+ .pg-hero .hp{white-space:nowrap}
+}
+
 /* Versão app: CTA para baixar o app no lugar de "Continuar" */
 .pg-app-cta{display:flex;flex-direction:column;gap:10px;text-align:left}
 .pg-app-qr{display:none}
