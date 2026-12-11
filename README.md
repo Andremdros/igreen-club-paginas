@@ -8,5 +8,6 @@
 - [`site-igreen-club-app.html`](site-igreen-club-app.html): Site iGreen Club, versão app (depois da compra: baixar o app).
 - [`lp-santos-conceito.html`](lp-santos-conceito.html): LP iGreen Club × Santos (conceito interno).
 - [`lp-variacao-b.html`](lp-variacao-b.html): LP iGreen Club, variação B (teste A/B).
+- [`quadro-completo.html`](quadro-completo.html): Quadro completo: todas as telas e versões de LP do clube.
 
 Páginas publicadas pelo `publicacao/publicar.sh`. Não edite aqui: mude os arquivos na pasta do projeto e publique de novo.
