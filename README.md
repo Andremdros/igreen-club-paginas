@@ -9,5 +9,8 @@
 - [`lp-santos-conceito.html`](lp-santos-conceito.html): LP iGreen Club × Santos (conceito interno).
 - [`lp-variacao-b.html`](lp-variacao-b.html): LP iGreen Club, variação B (teste A/B).
 - [`quadro-completo.html`](quadro-completo.html): Quadro completo: todas as telas e versões de LP do clube.
+- [`lp-variacao-b-v1.html`](lp-variacao-b-v1.html): LP iGreen Club, variação B · primeira proposta (arquivada).
+- [`lp-variacao-b-telas-brancas.html`](lp-variacao-b-telas-brancas.html): LP iGreen Club, variação B · telas internas brancas (arquivada).
+- [`portfolio.html`](portfolio.html): Ideias, propostas e entregas da iGreen (todos os projetos).
 
-Páginas publicadas pelo `publicacao/publicar.sh`. Não edite aqui: mude os arquivos na pasta do projeto e publique de novo.
+Páginas publicadas pelo `Club/08-Publicacao/publicar.sh`. Não edite aqui: mude os arquivos na pasta do projeto e publique de novo.
