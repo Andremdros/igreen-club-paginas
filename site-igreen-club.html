@@ -1290,6 +1290,8 @@ body,.pg-app{font-family:'Montserrat',Arial,sans-serif}
 .px-iphone .px-r b,.px-ouro .px-r b{font-size:19px}}
 @media (min-width:1024px){.pg-sheet-kv::after{content:"iPhone todos os dias\A BYD todo mês\A R$ 25 mil em ouro todo domingo" !important}}
 @media (prefers-reduced-motion:reduce){.px-img img,.px-ct em i,.px-r b.vira{animation:none}}
+/* cadastro curto (CPF, celular e e-mail): no computador a janela acompanha a quantidade de campos */
+@media (min-width:1024px){html body .pg-sheet:not(.pg-login){height:auto;min-height:min(560px,calc(100vh - 48px));max-height:calc(100vh - 48px)}}
 /* LP-A:premios fim */
 </style>
 <style id="cel-pequeno">
@@ -1912,28 +1914,14 @@ body,.pg-app{font-family:'Montserrat',Arial,sans-serif}
 <button onClick="{{closeSheet}}" aria-label="Fechar" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--pg-tinta); color: var(--pg-destaque); font: 500 22px/1 'Montserrat', sans-serif; cursor: pointer; display: grid; place-items: center">×</button>
 </div>
 <div style="flex: 1; overflow-y: auto; padding: 0 20px 12px; display: flex; flex-direction: column; gap: 12px">
-<div style="background: var(--pg-tinta); border-radius: 12px; padding: 10px 14px; font-size: 13px; color: var(--pg-destaque)">Você vai assinar: <b>{{planName}}</b> · {{planPreco}}/mês</div>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Nome completo
-<input class="pg-in" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Maria da Silva" value="{{name}}" onChange="{{setName}}" onKeyDown="{{cadKey}}">
-</label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">E-mail
-<input class="pg-in" type="email" autocomplete="email" autocapitalize="off" autocorrect="off" enterkeyhint="next" placeholder="maria@email.com" value="{{email}}" onChange="{{setEmail}}" onKeyDown="{{cadKey}}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">CPF
+<input class="pg-in" type="text" inputmode="numeric" autocomplete="off" maxlength="14" enterkeyhint="next" placeholder="000.000.000-00" value="{{cpf}}" onChange="{{setCpf}}" onKeyDown="{{cadKey}}">
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Celular
 <input class="pg-in" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" enterkeyhint="next" placeholder="(11) 90000-0000" value="{{phone}}" onChange="{{setPhone}}" onKeyDown="{{cadKey}}">
 </label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">CPF
-<input class="pg-in" type="text" inputmode="numeric" autocomplete="off" maxlength="14" enterkeyhint="next" placeholder="000.000.000-00" value="{{cpf}}" onChange="{{setCpf}}" onKeyDown="{{cadKey}}">
-</label>
-<div class="cad-2"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">CEP
-<input class="pg-in" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" enterkeyhint="next" placeholder="00000-000" value="{{cep}}" onChange="{{setCep}}" onKeyDown="{{cadKey}}">
-</label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Cidade e estado
-<input class="pg-in" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Uberlândia, MG" value="{{cidade}}" onChange="{{setCidade}}" onKeyDown="{{cadKey}}">
-</label>
-</div>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Endereço
-<input class="pg-in" type="text" autocomplete="street-address" autocapitalize="words" enterkeyhint="go" placeholder="Rua, número, complemento e bairro" value="{{endereco}}" onChange="{{setEndereco}}" onKeyDown="{{cadKey}}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">E-mail
+<input class="pg-in" type="email" autocomplete="email" autocapitalize="off" autocorrect="off" enterkeyhint="go" placeholder="maria@email.com" value="{{email}}" onChange="{{setEmail}}" onKeyDown="{{cadKey}}">
 </label>
 <span class="pg-login-demo">Versão de demonstração: seus dados não são enviados nem guardados.</span>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--pg-apoio); line-height: 1.4; font-family: 'Montserrat', sans-serif">
@@ -2105,7 +2093,7 @@ class Component extends DCLogic {
       const cpfD = s.cpf.replace(/\D/g, '');
       const dv = (n) => { let t = 0; for (let i = 0; i < n; i++) t += Number(cpfD[i]) * (n + 1 - i); return (t * 10 % 11) % 10; };
       const cpfOk = /^\d{11}$/.test(cpfD) && !/^(\d)\1+$/.test(cpfD) && dv(9) === Number(cpfD[9]) && dv(10) === Number(cpfD[10]);
-      const erro = !s.name.trim() ? 'Preencha seu nome.' : !/^\S+@\S+\.\S+$/.test(s.email) ? 'Digite um e-mail válido.' : !foneOk ? 'Digite um celular válido com DDD.' : !cpfOk ? 'Digite um CPF válido.' : !/^\d{5}-?\d{3}$/.test(s.cep) ? 'Digite um CEP válido.' : !s.cidade.trim() ? 'Preencha sua cidade e estado.' : !s.endereco.trim() ? 'Preencha seu endereço.' : !s.terms ? 'Confirme que tem 18 anos ou mais e aceite os termos.' : '';
+      const erro = !cpfOk ? 'Digite um CPF válido.' : !foneOk ? 'Digite um celular válido com DDD.' : !/^\S+@\S+\.\S+$/.test(s.email) ? 'Digite um e-mail válido.' : !s.terms ? 'Confirme que tem 18 anos ou mais e aceite os termos.' : '';
       if (erro) {
         this.setState({ error: erro });
         return;
