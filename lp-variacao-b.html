@@ -3826,6 +3826,9 @@ body,.pg-app{font-family:'Montserrat',Arial,sans-serif}
 @media (max-width:760px){#hs-home .hb-trilho.on{display:block;position:absolute;left:0;right:0;top:0;overflow:hidden;z-index:44;pointer-events:none}
 #hs-home .hb-trilho i{position:absolute;left:0;right:0;top:0;height:420px;background:#fff;animation:hb-trilho linear both;animation-timeline:scroll(root block)}}
 @keyframes hb-trilho{to{transform:translateY(var(--fim,0px))}}
+@media (max-width:345px){#hs-home #premios .ct-r{gap:3px}
+#hs-home #premios .ct-r b{font-size:14px;letter-spacing:-.04em}
+#hs-home #premios .ct-r small{font-size:9px}}
 
 /* ===== Variação B: a home branca fica fora do app; o app (cadastro, pagamento, conta) segue o da A ===== */
 #hs-home{display:none}
@@ -3855,7 +3858,8 @@ html[data-tela="baixar"] .pg-header,html[data-tela="baixar"] .pg-footbar,html[da
 html[data-tela="baixar"] .pg-app{min-height:0 !important;background:transparent !important}
 html[data-tela="home"] .pg-header,html[data-tela="home"] .pg-footbar,html[data-tela="home"] .pg-scroll{display:none !important}
 html[data-tela="home"] .pg-app{min-height:0 !important;background:transparent !important}
-html.hb-sheet #hs-home .hdr,html.hb-sheet #hs-home .hb-bar,html.hb-sheet #hs-home .hb-trilho{z-index:1}
+html.hb-sheet #hs-home .hdr,html.hb-sheet #hs-home .hb-bar{z-index:1}
+html.hb-sheet #hs-home .hb-trilho{z-index:19}
 
 html:not([data-plano-escolhido]) .pg-vai-assinar{display:none !important}
 html.hb-sheet #hs-home .promo{z-index:1}
@@ -4015,6 +4019,9 @@ html body .pg-pagto .cc-pe b{font-size:18px}html body .pg-pagto .cc-pe small,htm
 html body .pg-pagto .cc-tarja{height:50px;margin-top:28px}
 html body .pg-pagto .cc-ass{margin:24px 26px 0}html body .pg-pagto .cc-ass b{min-width:80px;font-size:21px}
 html body .pg-pagto:has(.cc-cena) .pg-pagar-cta{max-width:440px !important}}
+
+/* 15/12, celular: sem a área vazia embaixo das lojas depois do pagamento */
+@media (max-width:760px){html body .pg-scroll:has(.pg-pp){padding-bottom:0 !important}html body .pg-screen.pg-pp{padding-bottom:calc(36px + env(safe-area-inset-bottom)) !important}}
 </style>
 </head>
 <body>
@@ -5345,9 +5352,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-plan],[dat
 /* iPhone (Safari 26+): fundo branco embaixo da barra fixa. Quem move é a própria rolagem (animation-timeline), sem atraso;
    aqui só ficam as medidas. O trilho tem o tamanho da página e corta a sobra, para a página não crescer */
 {const tr=$('.hb-trilho'),h=document.getElementById('hs-home');if(tr&&h&&CSS.supports('-webkit-touch-callout','none')&&CSS.supports('animation-timeline','scroll()')){const f=tr.firstElementChild;let t;
-const mede=()=>{if(!h.offsetHeight)return;tr.style.height=h.offsetHeight+'px';f.style.setProperty('--fim',Math.max(0,document.documentElement.scrollHeight-innerHeight)+'px');f.style.top='0px';f.style.top=Math.round(innerHeight-38-f.getBoundingClientRect().top)+'px'};
+const mede=()=>{if(!h.offsetHeight)return;tr.style.height=h.offsetHeight+'px';f.style.setProperty('--fim',Math.max(0,document.documentElement.scrollHeight-innerHeight)+'px');f.style.top='0px';const vv=visualViewport,b=vv?Math.min(innerHeight,vv.offsetTop+vv.height):innerHeight;f.style.top=Math.round(b-38-f.getBoundingClientRect().top)+'px'};
 const logo=()=>{clearTimeout(t);t=setTimeout(mede,120)};
-tr.classList.add('on');addEventListener('scroll',logo,{passive:true});addEventListener('resize',()=>{mede();logo()});new ResizeObserver(logo).observe(h);mede()}}
+tr.classList.add('on');addEventListener('scroll',logo,{passive:true});addEventListener('resize',()=>{mede();logo()});if(window.visualViewport)['resize','scroll'].forEach(v=>visualViewport.addEventListener(v,()=>{mede();logo()}));new ResizeObserver(logo).observe(h);mede()}}
+/* celular: ao tocar em Validade ou CVV, o teclado empurrava a tela e escondia o cartão; aqui o campo desce até logo acima do Pagar */
+document.addEventListener('focusin',e=>{const i=e.target;if(innerWidth>760||!i.matches||!i.matches('.cc-l input')||!/^(MM|123)/.test(i.placeholder))return;const ph=i.placeholder;setTimeout(()=>{const c=document.querySelector('.cc-l input[placeholder="'+ph+'"]'),g=document.querySelector('.pg-pagar-cta');if(!c||!g||document.activeElement!==c)return;const d=c.getBoundingClientRect().bottom-(g.getBoundingClientRect().top-14);if(d<-8)scrollBy({top:d,behavior:'smooth'})},450)});
 {const bar=$('.hb-bar');if(bar){const liga=()=>{if(scrollY>120){bar.classList.add('on');removeEventListener('scroll',liga)}};addEventListener('scroll',liga,{passive:true});liga()}}
 
 
