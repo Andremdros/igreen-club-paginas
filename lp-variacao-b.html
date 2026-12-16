@@ -5508,7 +5508,7 @@ const pr=PR.map(t=>`<span>${t}</span>`).join('');$('#promo').innerHTML=pr+pr;
 const P=[
  {img:'iphone',eb:'Todos os dias',t:'iPhone 18 Pro',s:[0,1,2,3]},
  {img:'ouro',k:'moto',eb:'Todos os domingos',t:'R$ 25 mil em barras de ouro',s:[1,2,3]},
- {img:'byd',eb:'Todos os meses',t:'BYD Dolphin Mini 0 km',s:[0,4]}
+ {img:'byd',eb:'Nesta campanha',t:'2 BYD Dolphin Mini\u00a00\u00a0km',s:[0,4]}
 ].sort((x,y)=>(y.img==='byd')-(x.img==='byd'));
 $('#cards').innerHTML=P.map(p=>`<article class="tk tk-${p.k||p.img} tk-p-${p.img} rv"><span class="tk-eb">${p.eb}</span><div class="tk-img"><img src="${HB_IMG[p.img]}" alt=""></div><h3>${p.t}</h3><div class="tk-d ct" data-p="${p.img}" data-s="${p.s}"${p.img==='iphone'?' data-h':''}></div></article>`).join('');
 // contador do próximo sorteio: [fim da participação, apuração às 15h], datas do regulamento, horário de Brasília
