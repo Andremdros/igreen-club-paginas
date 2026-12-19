@@ -4507,9 +4507,9 @@ html body .mp-par{grid-template-columns:minmax(0,1fr) !important;gap:14px !impor
 html body .plv-g{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 </style>
 <style id="carrossel-2-linhas">
-/* 18/12: no celular, "Onde você economiza" em 2 linhas com cartões menores: aparecem mais categorias de uma vez */
+/* 18/12: no celular, "Onde você economiza" em 1 linha com cartões menores (antes eram 2 linhas) */
 @media (max-width:760px){
-#hs-home .track{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:41vw;gap:10px;padding-top:18px;scroll-snap-type:x proximity}
+#hs-home .track{display:grid;grid-auto-flow:column;grid-template-rows:auto;grid-auto-columns:41vw;gap:10px;padding-top:18px;scroll-snap-type:x proximity}
 #hs-home .cat{flex:none;border-radius:18px;scroll-snap-align:start}
 #hs-home .cat:hover{transform:none}
 #hs-home .cat .ci{height:92px}
