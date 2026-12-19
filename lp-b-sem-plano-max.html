@@ -4645,6 +4645,14 @@ html body #hs-home #premios .cards .tk .tk-img{width:100%;height:240px !importan
 html body #hs-home #premios .cards .tk h3{font-size:26px !important;margin-top:4px !important}
 }
 </style>
+<style id="clube-planos-perto">
+/* 18/12: no celular, menos espaço entre "Onde você economiza" e "Planos", com uma linha fina dividindo */
+@media (max-width:760px){
+html body #hs-home #clube{padding-bottom:26px !important}
+html body #hs-home #planos{position:relative;padding-top:30px !important}
+html body #hs-home #planos::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,rgba(16,24,19,0),rgba(16,24,19,.16) 20%,rgba(16,24,19,.16) 80%,rgba(16,24,19,0))}
+}
+</style>
 </head>
 
 <body>
