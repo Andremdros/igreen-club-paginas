@@ -4524,6 +4524,10 @@ html body .plv-g{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 <style id="bolha-saude">
 /* 18/12: quarta bolha no topo, com o símbolo de saúde (telemedicina) */
 #hs-home .bolha-4{animation-duration:6.6s;animation-delay:-4.4s;transform-origin:100% 60%}
+
+/* 20/12: no celular a bolha do + fica no canto esquerdo de cima, sem cobrir o celular da foto */
+@media (max-width:1023px){#hs-home .hb2-stage .bolha-4{left:3% !important;top:27% !important;right:auto !important;transform-origin:0 50%}
+#hs-home .hb2-stage-m .pq{left:3% !important;right:auto !important}}
 </style>
 <style id="tele-1-vida">
 /* 18/12: telemedicina com 1 vida nos dois planos: um cartão só */
