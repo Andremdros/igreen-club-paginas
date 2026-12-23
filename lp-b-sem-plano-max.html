@@ -4911,6 +4911,12 @@ html body #planos .pc3-p .pc3-dia b{font-size:inherit;line-height:inherit;font-w
 #hs-home .fitadiv{margin-top:-14px;margin-bottom:28px;padding:11px 0;transform:rotate(-2deg)}
 #hs-home .fitadiv span{font-size:16px}#hs-home .fitadiv span::after{width:14px;height:14px;margin:0 16px}}
 </style>
+<style id="fita-primeira-tela">
+/* 23/12: o topo acompanha a altura da tela para a fita verde aparecer inteira sem rolar */
+@media (min-width:761px){#hs-home .hero.hb2[data-topo^="referencia"]{--topo:clamp(420px,calc(100svh - 150px - 1.4vw),720px);min-height:var(--topo)}}
+@media (min-width:1024px) and (max-width:1279px){#hs-home .hb2-stage-d{width:min(52%,calc(100% - 520px),var(--topo))}}
+@media (max-width:760px){#hs-home .hb2 .hb2-stage.hb2-stage-m{width:clamp(190px,calc(100svh - 356px),min(88%,380px)) !important}}
+</style>
 <style id="premios-desligados">
 /* 19/12: PRÊMIOS DESLIGADOS (temporário). Tudo que fala de prêmio tem a classe pz-off.
    Para religar: publicar de novo a versão v26 (arquivo -APROVADO-19-12 da pasta v26). */
